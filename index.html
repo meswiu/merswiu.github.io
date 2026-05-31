@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        /* 1. Настраиваем фон всей страницы */
+        body {
+            background-color: #0f172a; /* Глубокий темно-синий/черный цвет */
+            color: #f8fafc; /* Белый цвет для всего текста */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Современный шрифт */
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center; /* Центрируем сайт на экране компьютера */
+        }
+
+        /* 2. Ограничиваем максимальную ширину сайта */
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* 3. Делаем общие настройки для всех карточек */
+        .card {
+            background-color: #1e293b; /* Серый цвет карточки, чуть светлее фона */
+            border: 1px solid #334155; /* Тонкая серая рамка */
+            border-radius: 12px; /* Красивые скругленные углы */
+            padding: 24px;
+            margin-bottom: 20px; /* Отступ между карточками */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); /* Объемная тень */
+        }
+
+        /* Настраиваем заголовки внутри карточек */
+        h1, h2 {
+            color: #38bdf8; /* Красивый неоново-голубой цвет для заголовков */
+            margin-top: 0;
+        }
+
+        /* Настраиваем список навыков */
+        ul {
+            padding-left: 20px;
+            line-height: 1.6; /* Делаем расстояние между строками свободнее */
+        }
+        
+        li {
+            margin-bottom: 8px;
+            color: #cbd5e1; /* Чуть приглушенный цвет для текста списка */
+        }
+
+        /* 4. Настраиваем отдельно карточку с целью */
+        .target-card {
+            border: 2px solid #f59e0b; /* Выделяем золотой рамкой */
+            background: linear-gradient(135deg, #1e293b 0%, #292524 100%); /* Плавный перелив цвета */
+        }
+
+        .fire-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fbbf24; /* Ярко-желтый цвет для главной цели */
+        }
+            /* Стили для кнопки таймера */
+        #timerButton {
+            background-color: #f59e0b; /* Золотой цвет */
+            color: #0f172a; /* Темный текст */
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #timerButton:hover {
+            background-color: #d97706; /* Чуть темнее при наведении */
+            transform: scale(1.05); /* Кнопка слегка увеличивается */
+        }
+        #timer {
+            font-size: 22px;
+            color: #f59e0b;
+            font-weight: bold;
+        }
+</style>
+<head>
+    <meta charset="UTF-8">
+    <title>Мой сайт-визитка</title>
+</head>
+<body>
+
+    <!-- Главный контейнер, который объединит все карточки -->
+    <div class="container">
+        
+        <!-- Карточка 1: Обо мне -->
+        <div class="card">
+            <h1>Привет я начинающий программист merswi</h1>
+            <p>Добро пожаловать на мою личную страницу-визитку.</p>
+        </div>
+
+        <!-- Карточка 2: Мои навыки -->        <!-- Карточка 3: Мой темп с таймером -->
+        <div class="card target-card">
+            <h2>Моя цель на этот год:</h2>
+            <p class="fire-text">🔥 Заниматься кодом по 5 часов каждый день!</p>
+            
+            <!-- Добавили текст счетчика и кнопку -->
+            <p>Текущая сессия: <span id="timer">0</span> сек</p>
+            <button id="timerButton">Запустить таймер</button>
+        </div>
+
+        <div class="card">
+            <h2>Что я уже умею и учу:</h2>
+            <ul>
+                <li>Основы разметки HTML5</li>
+                <li>Стилизация страниц через CSS3</li>
+                <li>Работа в редакторе VS Code</li>
+                <li>Запуск локального сервера Live Server</li>
+            </ul>
+        </div>
+
+        <!-- Карточка 3: Мой темп -->
+        <div class="card target-card">
+            <h2>Моя цель на этот год:</h2>
+            <p class="fire-text">🔥 Заниматься кодом по 5 часов каждый день</p>
+        </div>
+
+    </div>
+
+</body>    <!-- Блок JavaScript логики -->
+    <script>
+        // 1. Находим элементы на странице
+        const timerButton = document.getElementById('timerButton');
+        const timerDisplay = document.getElementById('timer');
+
+        // 2. Создаем переменные для хранения состояния таймера
+        let seconds = 0;
+        let timerId = null; // Здесь будет храниться сам запущенный таймер
+        let isRunning = false; // Статус: запущен таймер или нет
+
+        // 3. Вешаем событие клика на кнопку
+        timerButton.addEventListener('click', function() {
+            
+            if (isRunning === false) {
+                // ЕСЛИ ТАЙМЕР НЕ ЗАПУЩЕН — ЗАПУСКАЕМ ЕГО
+                isRunning = true;
+                timerButton.textContent = 'Поставить на паузу';
+                timerButton.style.backgroundColor = '#ef4444'; // Меняем цвет на красный
+                
+                // Функция setInterval запускает код внутри себя каждую 1000 миллисекунд (1 секунду)
+                timerId = setInterval(function() {
+                    seconds = seconds + 1; // Увеличиваем счетчик секунд на 1
+                    timerDisplay.textContent = seconds; // Обновляем цифру на экране
+                }, 1000);
+
+            } else {
+                // ЕСЛИ ТАЙМЕР ЗАПУЩЕН — СТАВИМ НА ПАУЗУ
+                isRunning = false;
+                timerButton.textContent = 'Продолжить учебу';
+                timerButton.style.backgroundColor = '#f59e0b'; // Возвращаем золотой цвет
+                
+                clearInterval(timerId); // Останавливаем выполнение setInterval
+            }
+
+        });
+    </script>
+
+</html>
